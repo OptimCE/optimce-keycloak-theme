@@ -25,6 +25,13 @@ import type { ThemeName } from "../kc.gen";
 // is inert while supportedLocales is en/fr/nl/de, but a new locale needs its
 // own entry below or it will render these 33 keys in English.
 //
+// The social login block at the END of each language (added with Keycloakify
+// 11.16.4 / Keycloak 26.8.2) follows the same rules: the brokering pages a
+// first social login shows lacked `loginIdpReviewProfileTitle` in Dutch and
+// `confirmOverrideIdp*` in French and Dutch (Keycloak's own 26.8.2 wording,
+// except where noted); `identity-provider-login-label` is overridden for its
+// Dutch wording only; `socialContinueWith` is theme wording.
+//
 // Theme-specific wording (keys Keycloak does not define at all) belongs here
 // too. Keep this argument a plain object literal: the keycloakify build
 // statically evaluates it to also emit the server-side
@@ -69,7 +76,14 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             "error-person-name-invalid-character": "Value contains invalid character.",
             "error-user-attribute-read-only": "This field is read only.",
             "error-user-attribute-required": "Please specify this field.",
-            "error-username-invalid-character": "Value contains invalid character."
+            "error-username-invalid-character": "Value contains invalid character.",
+            // Social login
+            "identity-provider-login-label": "Or sign in with",
+            socialContinueWith: "Continue with {0}",
+            socialOrUsePassword: "Or use your password",
+            loginIdpReviewProfileTitle: "Update Account Information",
+            confirmOverrideIdpTitle: "Broker link already exists",
+            confirmOverrideIdpContinue: "Yes, override link with current account"
         },
         fr: {
             showPassword: "Montrer le mot de passe",
@@ -112,7 +126,17 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             "error-user-attribute-read-only": "Ce champ est en lecture seule.",
             "error-user-attribute-required": "Veuillez renseigner ce champ.",
             "error-username-invalid-character":
-                "La valeur contient un caractère invalide."
+                "La valeur contient un caractère invalide.",
+            // Social login
+            "identity-provider-login-label": "Ou se connecter avec",
+            socialContinueWith: "Continuer avec {0}",
+            socialOrUsePassword: "Ou utilisez votre mot de passe",
+            // Keycloakify's French bundle already had this one: kept as users
+            // already see it (Keycloak's own reads "Mettre à jour les
+            // informations de compte").
+            loginIdpReviewProfileTitle: "Vérifiez vos informations de profil",
+            confirmOverrideIdpTitle: "Le lien de l'intermédiaire existe déjà",
+            confirmOverrideIdpContinue: "Oui, remplacer le lien avec le compte actuel"
         },
         nl: {
             showPassword: "Wachtwoord tonen",
@@ -151,7 +175,14 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             "error-person-name-invalid-character": "Waarde bevat ongeldig teken.",
             "error-user-attribute-read-only": "Dit veld is read-only.",
             "error-user-attribute-required": "Dit veld is verplicht.",
-            "error-username-invalid-character": "Waarde bevat ongeldig teken."
+            "error-username-invalid-character": "Waarde bevat ongeldig teken.",
+            // Social login
+            "identity-provider-login-label": "Of inloggen met", // upstream nl reads "Of login met"
+            socialContinueWith: "Doorgaan met {0}",
+            socialOrUsePassword: "Of gebruik uw wachtwoord",
+            loginIdpReviewProfileTitle: "Accountinformatie bijwerken",
+            confirmOverrideIdpTitle: "Broker link bestaat al",
+            confirmOverrideIdpContinue: "Ja, koppeling met bestaand account vervangen"
         },
         de: {
             showPassword: "Passwort einblenden",
@@ -192,7 +223,15 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             "error-person-name-invalid-character": "Wert enthält ungültiges Zeichen.",
             "error-user-attribute-read-only": "Dieses Feld darf nicht editiert werden.",
             "error-user-attribute-required": "Bitte füllen Sie dieses Feld aus.",
-            "error-username-invalid-character": "Wert enthält ungültiges Zeichen."
+            "error-username-invalid-character": "Wert enthält ungültiges Zeichen.",
+            // Social login
+            "identity-provider-login-label": "Oder anmelden mit",
+            socialContinueWith: "Weiter mit {0}",
+            socialOrUsePassword: "Oder Ihr Passwort verwenden",
+            loginIdpReviewProfileTitle: "Benutzerkonto Informationen aktualisieren",
+            confirmOverrideIdpTitle:
+                "Es besteht bereits eine Verknüpfung mit einem Identitätsanbieter", // upstream de reads "Verküpfung"
+            confirmOverrideIdpContinue: "Ja, die Verknüpfung mit dem neuen Benutzerkonto ersetzen."
         }
     })
     .build();

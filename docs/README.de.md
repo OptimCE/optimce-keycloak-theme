@@ -121,11 +121,10 @@ OptimCE-Monorepo wird dieses Jar in das Keycloak-Image kopiert.
 
 | Pfad | Beschreibung |
 |---|---|
-| `src/login/` | Das Anmelde-Theme: `KcPage.tsx` (Seiten-Router), `Template.tsx` (Layout), `i18n.ts`, `main.css` (das gesamte Styling) und `pages/Login.tsx` |
+| `src/login/` | Das Anmelde-Theme: `KcPage.tsx` (Seiten-Router), `Template.tsx` (Layout), `i18n.ts`, `main.css` (das gesamte Styling), `pages/Login.tsx` und `components/SocialProviders.tsx` (die Social-Login-Schaltflächen des Realms) |
 | `src/login/pages/*.stories.tsx` | Storybook-Stories für die Anmeldeseiten |
 | `public/logo.svg` | OptimCE-Logo, das vom Theme (und dieser README) verwendet wird |
-| `keycloakify.config.ts` | Keycloakify-Build-Optionen (Theme-Name, Keycloak-Version) |
-| `vite.config.ts` | Konfiguration von Vite und des Keycloakify-Plugins |
+| `vite.config.ts` | Konfiguration von Vite und des Keycloakify-Plugins, einschließlich des Theme-Namens `optimce` |
 | `.storybook/` | Storybook-Konfiguration |
 | `Dockerfile` | Mehrstufiger Build, der das paketierte Theme-Jar erzeugt |
 | `.github/workflows/ci.yaml` | CI: baut das Theme und veröffentlicht Releases |

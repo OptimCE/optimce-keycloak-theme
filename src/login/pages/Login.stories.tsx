@@ -261,6 +261,119 @@ export const WithErrorMessage: Story = {
     )
 };
 
+/** What a realm with all three OptimCE providers configured shows (realm-sync order). */
+export const WithOptimceSocialProviders: Story = {
+    render: args => (
+        <KcPageStory
+            {...args}
+            kcContext={{
+                locale: { currentLanguageTag: "fr" },
+                social: {
+                    displayInfo: true,
+                    providers: [
+                        {
+                            loginUrl: "google",
+                            alias: "google",
+                            providerId: "google",
+                            displayName: "Google",
+                            iconClasses: "fa fa-google"
+                        },
+                        {
+                            loginUrl: "microsoft",
+                            alias: "microsoft",
+                            providerId: "microsoft",
+                            displayName: "Microsoft",
+                            iconClasses: "fa fa-windows"
+                        },
+                        {
+                            loginUrl: "facebook",
+                            alias: "facebook",
+                            providerId: "facebook",
+                            displayName: "Facebook",
+                            iconClasses: "fa fa-facebook"
+                        }
+                    ]
+                }
+            }}
+        />
+    )
+};
+
+/**
+ * Step-up re-login of an account that signed up with Google: Keycloak hides the
+ * username and lists only the linked provider, so the button comes first.
+ */
+export const ReloginOfGoogleAccount: Story = {
+    render: args => (
+        <KcPageStory
+            {...args}
+            kcContext={{
+                locale: { currentLanguageTag: "fr" },
+                usernameHidden: true,
+                auth: { attemptedUsername: "prenom.nom@gmail.com", showUsername: true },
+                message: { type: "info", summary: "Merci de vous authentifier à nouveau pour continuer" },
+                social: {
+                    displayInfo: true,
+                    providers: [
+                        {
+                            loginUrl: "google",
+                            alias: "google",
+                            providerId: "google",
+                            displayName: "Google",
+                            iconClasses: "fa fa-google"
+                        }
+                    ]
+                }
+            }}
+        />
+    )
+};
+
+/** Step-up re-login of a password-only account: no linked provider, page unchanged. */
+export const ReloginOfPasswordAccount: Story = {
+    render: args => (
+        <KcPageStory
+            {...args}
+            kcContext={{
+                locale: { currentLanguageTag: "fr" },
+                usernameHidden: true,
+                auth: { attemptedUsername: "demo", showUsername: true },
+                message: { type: "info", summary: "Merci de vous authentifier à nouveau pour continuer" },
+                social: { displayInfo: true, providers: [] }
+            }}
+        />
+    )
+};
+
+/** A provider without a bundled logo gets the initial badge. */
+export const WithUnknownSocialProvider: Story = {
+    render: args => (
+        <KcPageStory
+            {...args}
+            kcContext={{
+                social: {
+                    displayInfo: true,
+                    providers: [
+                        {
+                            loginUrl: "google",
+                            alias: "google",
+                            providerId: "google",
+                            displayName: "Google",
+                            iconClasses: "fa fa-google"
+                        },
+                        {
+                            loginUrl: "itsme",
+                            alias: "itsme",
+                            providerId: "oidc",
+                            displayName: "itsme"
+                        }
+                    ]
+                }
+            }}
+        />
+    )
+};
+
 export const WithOneSocialProvider: Story = {
     render: args => (
         <KcPageStory
