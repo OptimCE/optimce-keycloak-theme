@@ -121,11 +121,10 @@ OptimCE-monorepo wordt deze jar in de Keycloak-image gekopieerd.
 
 | Pad | Beschrijving |
 |---|---|
-| `src/login/` | Het aanmeldthema: `KcPage.tsx` (paginarouter), `Template.tsx` (lay-out), `i18n.ts`, `main.css` (alle styling) en `pages/Login.tsx` |
+| `src/login/` | Het aanmeldthema: `KcPage.tsx` (paginarouter), `Template.tsx` (lay-out), `i18n.ts`, `main.css` (alle styling), `pages/Login.tsx` en `components/SocialProviders.tsx` (de knoppen voor sociale login van de realm) |
 | `src/login/pages/*.stories.tsx` | Storybook-stories voor de aanmeldpagina's |
 | `public/logo.svg` | OptimCE-logo dat door het thema (en deze README) wordt gebruikt |
-| `keycloakify.config.ts` | Keycloakify-buildopties (themanaam, Keycloak-versie) |
-| `vite.config.ts` | Configuratie van Vite en de Keycloakify-plugin |
+| `vite.config.ts` | Configuratie van Vite en de Keycloakify-plugin, met de themanaam `optimce` |
 | `.storybook/` | Storybook-configuratie |
 | `Dockerfile` | Meertraps-build die de verpakte thema-jar produceert |
 | `.github/workflows/ci.yaml` | CI: bouwt het thema en publiceert releases |

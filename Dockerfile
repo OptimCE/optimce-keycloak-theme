@@ -17,7 +17,8 @@ COPY --from=builder /app/dist_keycloak/keycloak-theme-for-kc-all-other-versions.
 RUN mkdir -p /theme-fix /dist && \
     cd /theme-fix && \
     unzip -o /src/keycloak-theme-for-kc-all-other-versions.jar && \
-    mv theme/keycloakify-starter theme/optimce && \
+    if [ -d theme/keycloakify-starter ] && [ ! -d theme/optimce ]; then mv theme/keycloakify-starter theme/optimce; fi && \
+    test -f theme/optimce/login/theme.properties && \
     echo '{"themes":[{"name":"optimce","types":["login"]}]}' > META-INF/keycloak-themes.json && \
     zip -r /dist/keycloak-theme-for-kc-all-other-versions.jar META-INF theme && \
     cd / && rm -rf /theme-fix /src

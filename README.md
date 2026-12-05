@@ -116,11 +116,10 @@ copied into the Keycloak image.
 
 | Path | Description |
 |---|---|
-| `src/login/` | The login theme: `KcPage.tsx` (page router), `Template.tsx` (layout), `i18n.ts`, `main.css` (all styling), and `pages/Login.tsx` |
+| `src/login/` | The login theme: `KcPage.tsx` (page router), `Template.tsx` (layout), `i18n.ts`, `main.css` (all styling), `pages/Login.tsx`, and `components/SocialProviders.tsx` (the realm's social login buttons) |
 | `src/login/pages/*.stories.tsx` | Storybook stories for the login pages |
 | `public/logo.svg` | OptimCE logo used by the theme (and this README) |
-| `keycloakify.config.ts` | Keycloakify build options (theme name, Keycloak version) |
-| `vite.config.ts` | Vite + Keycloakify plugin configuration |
+| `vite.config.ts` | Vite + Keycloakify plugin configuration, including the theme name `optimce` |
 | `.storybook/` | Storybook configuration |
 | `Dockerfile` | Multi-stage build that produces the packaged theme jar |
 | `.github/workflows/ci.yaml` | CI: builds the theme and publishes releases |

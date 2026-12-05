@@ -4,18 +4,19 @@
  *
  * Customized from Keycloakify's default Login page: the "Forgot Password?" link is moved
  * out of the form options row and into the bottom footer, stacked above the register link,
- * so both secondary account actions read as one coherent group.
+ * so both secondary account actions read as one coherent group. The social login
+ * providers render through `SocialProviders` (styled buttons with brand logos).
  */
 import type { JSX } from "keycloakify/tools/JSX";
 import { useState } from "react";
 import { kcSanitize } from "keycloakify/lib/kcSanitize";
 import { useIsPasswordRevealed } from "keycloakify/tools/useIsPasswordRevealed";
-import { clsx } from "keycloakify/tools/clsx";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
 import { getKcClsx, type KcClsx } from "keycloakify/login/lib/kcClsx";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { useScript } from "keycloakify/login/pages/Login.useScript";
+import SocialProviders from "../components/SocialProviders";
 
 export default function Login(props: PageProps<Extract<KcContext, { pageId: "login.ftl" }>, I18n>) {
     const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
@@ -31,6 +32,14 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
     const { msg, msgStr } = i18n;
 
     const [isLoginButtonDisabled, setIsLoginButtonDisabled] = useState(false);
+
+    // A re-login (step-up: document signing, data export) of a known user shows
+    // `usernameHidden`, and Keycloak then lists only the providers THAT account is
+    // linked to - none for a password-only account (checked on 26.8.2). So a
+    // non-empty list means the user signed in through those providers: put them
+    // first, above the password field a social-only account cannot use. The
+    // ordinary login page keeps the password form first.
+    const linkedProvidersFirst = realm.password && usernameHidden === true && (social?.providers?.length ?? 0) > 0;
 
     const webAuthnButtonId = "authenticateWebAuthnButton";
 
@@ -71,38 +80,11 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                 </div>
             }
             socialProvidersNode={
-                <>
-                    {realm.password && social?.providers !== undefined && social.providers.length !== 0 && (
-                        <div id="kc-social-providers" className={kcClsx("kcFormSocialAccountSectionClass")}>
-                            <hr />
-                            <h2>{msg("identity-provider-login-label")}</h2>
-                            <ul className={kcClsx("kcFormSocialAccountListClass", social.providers.length > 3 && "kcFormSocialAccountListGridClass")}>
-                                {social.providers.map((...[p, , providers]) => (
-                                    <li key={p.alias}>
-                                        <a
-                                            id={`social-${p.alias}`}
-                                            className={kcClsx(
-                                                "kcFormSocialAccountListButtonClass",
-                                                providers.length > 3 && "kcFormSocialAccountGridItem"
-                                            )}
-                                            type="button"
-                                            href={p.loginUrl}
-                                        >
-                                            {p.iconClasses && <i className={clsx(kcClsx("kcCommonLogoIdP"), p.iconClasses)} aria-hidden="true"></i>}
-                                            <span
-                                                className={clsx(kcClsx("kcFormSocialAccountNameClass"), p.iconClasses && "kc-social-icon-text")}
-                                                dangerouslySetInnerHTML={{ __html: kcSanitize(p.displayName) }}
-                                            ></span>
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    )}
-                </>
+                realm.password && !linkedProvidersFirst ? <SocialProviders providers={social?.providers} i18n={i18n} /> : undefined
             }
         >
             <div id="kc-form">
+                {linkedProvidersFirst && <SocialProviders providers={social?.providers} i18n={i18n} placement="first" />}
                 <div id="kc-form-wrapper">
                     {realm.password && (
                         <form

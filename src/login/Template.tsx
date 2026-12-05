@@ -54,9 +54,15 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
 
     return (
         <div className={kcClsx("kcLoginClass")}>
+            {/* The brand lockup of the app's own /auth page (logo, bold wordmark,
+                short green bar), so the step from /auth to these pages reads as
+                one app. The logo is decorative: the wordmark names the brand.
+                BASE_URL resolves public/ both in Keycloak and in Storybook. */}
             <div id="kc-header" className={kcClsx("kcHeaderClass")}>
                 <div id="kc-header-wrapper" className={kcClsx("kcHeaderWrapperClass")}>
-                    OptimCE
+                    <img className="optimce-brand__logo" src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width={64} height={57} />
+                    <span className="optimce-brand__name">OptimCE</span>
+                    <span className="optimce-brand__bar" aria-hidden="true" />
                 </div>
             </div>
             <div className={kcClsx("kcFormCardClass")}>
