@@ -28,13 +28,16 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
 
     const { kcClsx } = getKcClsx({ doUseDefaultCss, classes });
 
-    const { msg, msgStr, currentLanguage, enabledLanguages } = i18n;
+    const { msg, msgStr, currentLanguage, enabledLanguages, isFetchingTranslations } = i18n;
 
     const { realm, auth, url, message, isAppInitiatedAction } = kcContext;
 
+    // Recomputed once the page's language has loaded: set only on the first
+    // render (Keycloakify's default), the tab title kept the English fallback
+    // ("Sign in to …") on a French page whenever the messages arrived later.
     useEffect(() => {
         document.title = documentTitle ?? msgStr("loginTitle", realm.displayName || realm.name);
-    }, []);
+    }, [documentTitle, isFetchingTranslations, currentLanguage.languageTag]);
 
     useSetClassName({
         qualifiedName: "html",

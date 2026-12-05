@@ -38,10 +38,18 @@ and this project adheres to
 - The header of every page is now the app's brand lockup, as on its `/auth`
   page: the logo (a real image, 64 px, 52 px on phones), "OptimCE" in bold and
   a short green bar. It was the logo as a CSS background over plain text.
+- The favicon is the OptimCE logo, as in the app and on the website (it was a
+  generic green square with a plus sign).
 - Keycloakify 11.15.3 → 11.16.4 (Keycloak 26.8.2 support, passkey fixes).
 - The theme is natively named `optimce` (`themeName` in `vite.config.ts`): the
   jar holds `theme/optimce/` and the page's `kcContext.themeName` is `optimce`.
   The rename step of the Dockerfile is now only a fallback.
+
+### Fixed
+
+- The tab title follows the page's language. It was set once, at the first
+  render, and kept the English fallback ("Sign in to …") on a French page
+  whenever the messages arrived later.
 
 ### Removed
 
@@ -49,3 +57,4 @@ and this project adheres to
 - `yarn.lock`: the builds use npm and `package-lock.json`, but CI's
   `bahmutov/npm-install` preferred the stale yarn lockfile.
 - The dead `.kcSocial*` CSS rules (no page ever emitted those classes).
+- `public/favicon-32x32.png`, a starter-template icon nothing used.
