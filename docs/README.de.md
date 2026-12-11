@@ -26,8 +26,10 @@ kann auch eigenständig gebaut und verwendet werden.
 
 ## Überblick
 
-Das Theme passt ausschließlich den Theme-Typ **login** an (die Themes
-„account", „admin" und „email" sind nicht implementiert):
+Das Theme passt die Theme-Typen **login** und **email** an (die Themes
+„account" und „admin" sind nicht implementiert). Die E-Mails von Keycloak
+(`src/email/`) übernehmen das Layout der App-E-Mails, in allen vier Sprachen.
+Bei der Anmeldung:
 
 - Eine benutzerdefinierte **Anmeldeseite** (`src/login/pages/Login.tsx`), die
   den Benutzernamen- und den Passwortschritt kombiniert, mit optionaler
@@ -109,12 +111,12 @@ um dieses Verhalten anzupassen.
 
 Kopieren Sie die erzeugte `.jar` in das Verzeichnis `providers/` Ihrer
 Keycloak-Instanz und starten Sie Keycloak neu. Wählen Sie anschließend das
-**optimce**-Anmelde-Theme in den **Login**-Einstellungen des Realms (oder in
-den Theme-Einstellungen eines Clients) aus.
+Theme **optimce** für Anmeldung und E-Mail in den **Themes**-Einstellungen des
+Realms aus (das Anmelde-Theme lässt sich auch pro Client setzen).
 
 Das [`Dockerfile`](../Dockerfile) automatisiert diese Paketierung: Es baut das
 Theme, normalisiert den Namen des Theme-Ordners auf `optimce`, beschränkt es
-auf den Typ `login` und erzeugt ein bereitstellungsfertiges Jar. Im
+auf die Typen `login` und `email` und erzeugt ein bereitstellungsfertiges Jar. Im
 OptimCE-Monorepo wird dieses Jar in das Keycloak-Image kopiert.
 
 ## Projektstruktur
@@ -122,6 +124,7 @@ OptimCE-Monorepo wird dieses Jar in das Keycloak-Image kopiert.
 | Pfad | Beschreibung |
 |---|---|
 | `src/login/` | Das Anmelde-Theme: `KcPage.tsx` (Seiten-Router), `Template.tsx` (Layout), `i18n.ts`, `main.css` (das gesamte Styling), `pages/Login.tsx` und `components/SocialProviders.tsx` (die Social-Login-Schaltflächen des Realms) |
+| `src/email/` | Das E-Mail-Theme: die Vorlagen `html/` und `text/` (`template.ftl` ist das gemeinsame Layout) und `messages/` (eine Datei pro Sprache) |
 | `src/login/pages/*.stories.tsx` | Storybook-Stories für die Anmeldeseiten |
 | `public/logo.svg` | OptimCE-Logo, das vom Theme (und dieser README) verwendet wird |
 | `vite.config.ts` | Konfiguration von Vite und des Keycloakify-Plugins, einschließlich des Theme-Namens `optimce` |

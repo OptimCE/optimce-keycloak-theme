@@ -8,6 +8,23 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
+### Added
+
+- **Email theme** (`src/email/`, Keycloak's native FreeMarker). Every email
+  Keycloak sends now has the layout of the app's own emails: header with the
+  logo (a PNG served from the theme), white card, footer, in OptimCE green. Password reset, address confirmation,
+  account update and social account linking get their own text and a button,
+  in fr/en/nl/de; the others keep Keycloak's text inside the same layout.
+  A realm uses it once its `emailTheme` is `optimce`.
+
+### Changed
+
+- `Dockerfile`: the packaged jar declares the `email` type next to `login`.
+  **Whoever rewrites `META-INF/keycloak-themes.json` must do the same**, or
+  Keycloak ignores the email theme.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added
