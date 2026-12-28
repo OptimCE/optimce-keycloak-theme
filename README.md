@@ -25,8 +25,8 @@ on its own.
 
 ## Overview
 
-The theme customises the **login** theme type only (the account, admin, and
-email themes are not implemented):
+The theme customises the **login** and **email** theme types (the account and
+admin themes are not implemented):
 
 - A custom **login page** (`src/login/pages/Login.tsx`) combining the username
   and password steps, with optional passkey / WebAuthn support.
@@ -43,6 +43,8 @@ email themes are not implemented):
   language picked here. This requires `Internationalization Enabled` on the
   realm — without it, anything Keycloak resolved server-side (user profile
   labels, validation errors) stays in the server's language.
+- The **emails** Keycloak sends (`src/email/`, native FreeMarker templates), in
+  the layout of the app's own emails and the same four languages.
 
 ## Prerequisites
 
@@ -104,12 +106,12 @@ to customise this.
 ## Deploying to Keycloak
 
 Copy the generated `.jar` into your Keycloak instance's `providers/` directory
-and restart Keycloak, then select the **optimce** login theme in the realm's
-**Login** settings (or in a client's theme settings).
+and restart Keycloak, then select **optimce** as the login and email theme in
+the realm's **Themes** settings (the login theme can also be set per client).
 
 The [`Dockerfile`](Dockerfile) automates this packaging: it builds the theme,
-normalises the theme folder name to `optimce`, restricts it to the `login`
-type, and outputs a ready-to-deploy jar. In the OptimCE monorepo this jar is
+normalises the theme folder name to `optimce`, restricts it to the `login` and
+`email` types, and outputs a ready-to-deploy jar. In the OptimCE monorepo this jar is
 copied into the Keycloak image.
 
 ## Project Structure
@@ -117,6 +119,7 @@ copied into the Keycloak image.
 | Path | Description |
 |---|---|
 | `src/login/` | The login theme: `KcPage.tsx` (page router), `Template.tsx` (layout), `i18n.ts`, `main.css` (all styling), `pages/Login.tsx`, and `components/SocialProviders.tsx` (the realm's social login buttons) |
+| `src/email/` | The email theme: `html/` and `text/` templates (`template.ftl` is the shared layout) and `messages/` (one file per language) |
 | `src/login/pages/*.stories.tsx` | Storybook stories for the login pages |
 | `public/logo.svg` | OptimCE logo used by the theme (and this README) |
 | `vite.config.ts` | Vite + Keycloakify plugin configuration, including the theme name `optimce` |

@@ -25,8 +25,10 @@ utilisé de façon autonome.
 
 ## Aperçu
 
-Le thème personnalise uniquement le type de thème **login** (les thèmes
-« account », « admin » et « email » ne sont pas implémentés) :
+Le thème personnalise les types de thème **login** et **email** (les thèmes
+« account » et « admin » ne sont pas implémentés). Les e-mails de Keycloak
+(`src/email/`) reprennent la mise en page de ceux de l'app, dans les quatre
+langues. Côté connexion :
 
 - Une **page de connexion** personnalisée (`src/login/pages/Login.tsx`)
   combinant les étapes du nom d'utilisateur et du mot de passe, avec prise en
@@ -109,13 +111,13 @@ pour personnaliser ce comportement.
 ## Déploiement dans Keycloak
 
 Copiez le `.jar` généré dans le répertoire `providers/` de votre instance
-Keycloak et redémarrez Keycloak, puis sélectionnez le thème de connexion
-**optimce** dans les paramètres **Login** du realm (ou dans les paramètres de
-thème d'un client).
+Keycloak et redémarrez Keycloak, puis sélectionnez **optimce** comme thème de
+connexion et d'e-mail dans les paramètres **Themes** du realm (le thème de
+connexion peut aussi se régler par client).
 
 Le [`Dockerfile`](../Dockerfile) automatise cet empaquetage : il construit le
-thème, normalise le nom du dossier de thème en `optimce`, le restreint au type
-`login` et produit un jar prêt à déployer. Dans le monorepo OptimCE, ce jar est
+thème, normalise le nom du dossier de thème en `optimce`, le restreint aux
+types `login` et `email` et produit un jar prêt à déployer. Dans le monorepo OptimCE, ce jar est
 copié dans l'image Keycloak.
 
 ## Structure du projet
@@ -123,6 +125,7 @@ copié dans l'image Keycloak.
 | Chemin | Description |
 |---|---|
 | `src/login/` | Le thème de connexion : `KcPage.tsx` (routeur de pages), `Template.tsx` (mise en page), `i18n.ts`, `main.css` (tout le style), `pages/Login.tsx` et `components/SocialProviders.tsx` (les boutons de connexion sociale du realm) |
+| `src/email/` | Le thème d'e-mail : les modèles `html/` et `text/` (`template.ftl` est la mise en page commune) et `messages/` (un fichier par langue) |
 | `src/login/pages/*.stories.tsx` | Stories Storybook pour les pages de connexion |
 | `public/logo.svg` | Logo OptimCE utilisé par le thème (et ce README) |
 | `vite.config.ts` | Configuration de Vite et du plugin Keycloakify, dont le nom du thème `optimce` |

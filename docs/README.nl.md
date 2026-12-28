@@ -25,8 +25,10 @@ worden gebouwd en gebruikt.
 
 ## Overzicht
 
-Het thema past uitsluitend het thematype **login** aan (de thema's
-„account", „admin" en „email" zijn niet geïmplementeerd):
+Het thema past de thematypes **login** en **email** aan (de thema's „account"
+en „admin" zijn niet geïmplementeerd). De e-mails van Keycloak (`src/email/`)
+nemen de lay-out van de app-e-mails over, in de vier talen. Voor het
+aanmelden:
 
 - Een aangepaste **aanmeldpagina** (`src/login/pages/Login.tsx`) die de
   gebruikersnaam- en wachtwoordstappen combineert, met optionele
@@ -109,12 +111,12 @@ om dit gedrag aan te passen.
 
 Kopieer de gegenereerde `.jar` naar de map `providers/` van uw
 Keycloak-instantie en start Keycloak opnieuw op. Selecteer vervolgens het
-**optimce**-aanmeldthema in de **Login**-instellingen van het realm (of in de
-thema-instellingen van een client).
+thema **optimce** voor aanmelden en e-mail in de **Themes**-instellingen van
+het realm (het aanmeldthema kan ook per client worden ingesteld).
 
 De [`Dockerfile`](../Dockerfile) automatiseert deze verpakking: het bouwt het
-thema, normaliseert de naam van de themamap naar `optimce`, beperkt het tot het
-type `login` en produceert een klaar-om-uit-te-rollen jar. In de
+thema, normaliseert de naam van de themamap naar `optimce`, beperkt het tot de
+types `login` en `email` en produceert een klaar-om-uit-te-rollen jar. In de
 OptimCE-monorepo wordt deze jar in de Keycloak-image gekopieerd.
 
 ## Projectstructuur
@@ -122,6 +124,7 @@ OptimCE-monorepo wordt deze jar in de Keycloak-image gekopieerd.
 | Pad | Beschrijving |
 |---|---|
 | `src/login/` | Het aanmeldthema: `KcPage.tsx` (paginarouter), `Template.tsx` (lay-out), `i18n.ts`, `main.css` (alle styling), `pages/Login.tsx` en `components/SocialProviders.tsx` (de knoppen voor sociale login van de realm) |
+| `src/email/` | Het e-mailthema: de sjablonen `html/` en `text/` (`template.ftl` is de gedeelde lay-out) en `messages/` (één bestand per taal) |
 | `src/login/pages/*.stories.tsx` | Storybook-stories voor de aanmeldpagina's |
 | `public/logo.svg` | OptimCE-logo dat door het thema (en deze README) wordt gebruikt |
 | `vite.config.ts` | Configuratie van Vite en de Keycloakify-plugin, met de themanaam `optimce` |
